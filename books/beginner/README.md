@@ -6,7 +6,7 @@ AI 会写代码，但网络不会因此变简单。你可以让 AI 半小时写�
 
 这本书给的不是答案，是一张地图：六篇二十三章，从“你家到服务器隔了几道门”讲到“怎么和 AI 一起干活”。**不推公式，不背参数，每一章都从一次具体的卡壳讲起。**
 
-共 23 章 · 119 页
+共 23 章 · 116 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/Remote-operation-technology/output/v1-beginner.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
