@@ -13,6 +13,6 @@
   - <a href="https://ai-crystal.github.io/Remote-operation-technology/output/v3-deep.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
 
 - **下载**
-  - [远程之门 PDF](https://ai-crystal.github.io/Remote-operation-technology/output/v1-beginner.pdf)
-  - [远程之门 PDF](https://ai-crystal.github.io/Remote-operation-technology/output/v2-intermediate.pdf)
-  - [远程之门 PDF](https://ai-crystal.github.io/Remote-operation-technology/output/v3-deep.pdf)
+  - [入门册 PDF](https://ai-crystal.github.io/Remote-operation-technology/output/v1-beginner.pdf)
+  - [进阶册 PDF](https://ai-crystal.github.io/Remote-operation-technology/output/v2-intermediate.pdf)
+  - [深入册 PDF](https://ai-crystal.github.io/Remote-operation-technology/output/v3-deep.pdf)

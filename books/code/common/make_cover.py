@@ -16,9 +16,9 @@ W, H = 1240, 1754
 FONT_BOLD = r"C:\Windows\Fonts\msyhbd.ttc"
 FONT_REG = r"C:\Windows\Fonts\msyh.ttc"
 
-TITLE = "远程之门"
+TITLE = "服务器与后端远程技术"
 SUBTITLE = "远程操作的技术细节"
-EN_TITLE = "THE REMOTE GATEWAY"
+EN_TITLE = "SERVER & BACKEND REMOTE TECHNOLOGY"
 AUTHOR = "Dr. Dezeming"
 YEAR = "2026"
 
@@ -93,13 +93,23 @@ def make_cover():
     f_small = ImageFont.truetype(FONT_REG, 24)
 
     # 顶部小字，作为丛书的标记
-    draw_spaced(d, (90, 118), "REMOTE  &  CLOUD", ImageFont.truetype(FONT_REG, 20),
+    draw_spaced(d, (90, 118), "SERVER  &  BACKEND", ImageFont.truetype(FONT_REG, 20),
                 (200, 216, 230), spacing=4)
 
-    # 主标题
+    # 主标题：按画布宽度自动缩字号与字间距，避免长书名溢出
     ty = 560
+    title_size, title_spacing = 132, 26
+    max_w = W - 180
+    while title_size > 60:
+        f_title = ImageFont.truetype(FONT_BOLD, title_size)
+        total = sum(d.textlength(ch, font=f_title) for ch in TITLE) \
+            + title_spacing * (len(TITLE) - 1)
+        if total <= max_w:
+            break
+        title_size -= 4
+        title_spacing = max(4, int(title_spacing * 0.8))
     draw_spaced(d, (W / 2, ty), TITLE, f_title, (255, 255, 255),
-                spacing=26, anchor_center_x=True)
+                spacing=title_spacing, anchor_center_x=True)
 
     # 主标题下的细线
     d.line([(W / 2 - 190, ty + 210), (W / 2 + 190, ty + 210)],
@@ -166,7 +176,7 @@ def make_back():
     d.line([(110, y), (W - 110, y)], fill=(120, 150, 175), width=2)
     d.text((110, y + 34), AUTHOR, font=ImageFont.truetype(FONT_BOLD, 30),
            fill=(240, 245, 250))
-    tail = "远程之门 · " + YEAR
+    tail = "服务器与后端远程技术 · " + YEAR
     tw = d.textlength(tail, font=f_small)
     d.text((W - 110 - tw, y + 40), tail, font=f_small, fill=(190, 205, 220))
 

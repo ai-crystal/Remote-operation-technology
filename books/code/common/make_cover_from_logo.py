@@ -64,24 +64,34 @@ def text(d, xy, s, font, fill):
     d.text(xy, s, font=font, fill=fill)
 
 
+def fit_font(s, font_path, size, max_width, min_size=40, step=4):
+    """按可用宽度自动缩小字号，避免长书名溢出画布。"""
+    while size > min_size:
+        f = ImageFont.truetype(font_path, size)
+        if f.getlength(s) <= max_width:
+            return f
+        size -= step
+    return ImageFont.truetype(font_path, min_size)
+
+
 def make_cover(bg, volume, subtitle, accent, number, out, anchor=0.45):
     im = scrim(grade(load_cover(bg, anchor)))
     d = ImageDraw.Draw(im, "RGBA")
     accent = hex2rgb(accent)
 
     f_en = ImageFont.truetype(FONT_REG, 32)
-    f_title = ImageFont.truetype(FONT_BOLD, 148)
+    f_title = fit_font("服务器与后端远程技术", FONT_BOLD, 148, W - 220, min_size=68)
     f_vol = ImageFont.truetype(FONT_BOLD, 46)
     f_sub = ImageFont.truetype(FONT_REG, 48)
     f_small = ImageFont.truetype(FONT_REG, 30)
 
     left = 112
     # 顶部系列标识
-    text(d, (left, 132), "THE REMOTE GATEWAY", f_en, (214, 232, 244, 210))
+    text(d, (left, 132), "SERVER & BACKEND REMOTE TECH", f_en, (214, 232, 244, 210))
     d.line([(left, 190), (left + 88, 190)], fill=(214, 232, 244, 120), width=2)
 
     # 书名
-    text(d, (left - 6, H - 760), "远程之门", f_title, (245, 250, 254, 255))
+    text(d, (left - 6, H - 760), "服务器与后端远程技术", f_title, (245, 250, 254, 255))
 
     # 分隔线 + 分册
     d.line([(left, H - 560), (left + 176, H - 560)], fill=accent + (235,), width=4)
@@ -114,11 +124,11 @@ def make_back(bg, out, quote):
     d = ImageDraw.Draw(im, "RGBA")
     f_q = ImageFont.truetype(FONT_REG, 40)
     f_s = ImageFont.truetype(FONT_REG, 28)
-    f_t = ImageFont.truetype(FONT_BOLD, 64)
-    text(d, (120, 150), "远程之门", f_t, (238, 246, 252, 235))
+    f_t = fit_font("服务器与后端远程技术", FONT_BOLD, 64, W - 240, min_size=32)
+    text(d, (120, 150), "服务器与后端远程技术", f_t, (238, 246, 252, 235))
     d.line([(120, 240), (120 + 96, 240)], fill=(200, 220, 235, 150), width=3)
     text(d, (120, H - 380), quote, f_q, (232, 242, 250, 240))
-    text(d, (120, H - 260), "远程之门 · 三册丛书", f_s, (200, 220, 235, 180))
+    text(d, (120, H - 260), "服务器与后端远程技术 · 三册丛书", f_s, (200, 220, 235, 180))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     im.save(out, "JPEG", quality=88)
     print("saved", out, im.size)

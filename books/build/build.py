@@ -33,7 +33,7 @@ from theme import (ACCENT, ACCENT_SOFT, BODY, BODY_B, BODY_I, CONTENT_W, GRAY,
                    GRAY_LIGHT, HEAD, INK, MARGIN_B, MARGIN_L, MARGIN_R, MARGIN_T,
                    PAGE_H, PAGE_W, RULE)  # noqa: E402
 
-BOOK_TITLE = "远程之门"
+BOOK_TITLE = "服务器与后端远程技术"
 BOOK_SUBTITLE = "远程操作的技术细节"
 BOOK_AUTHOR = "Dr. Dezeming"
 BOOK_YEAR = "2026"

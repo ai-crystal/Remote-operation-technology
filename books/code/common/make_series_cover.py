@@ -15,6 +15,16 @@ FONT_BOLD = r"C:\Windows\Fonts\msyhbd.ttc"
 FONT_REG = r"C:\Windows\Fonts\msyh.ttc"
 
 
+def fit_font(text, font_path, size, max_width, min_size=48, step=4):
+    """按可用宽度自动缩小字号，避免长书名溢出画布。"""
+    while size > min_size:
+        f = ImageFont.truetype(font_path, size)
+        if f.getlength(text) <= max_width:
+            return f
+        size -= step
+    return ImageFont.truetype(font_path, min_size)
+
+
 def gradient():
     im = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(im)
@@ -38,7 +48,7 @@ def draw(argv):
     im = gradient()
     d = ImageDraw.Draw(im)
     f_series = ImageFont.truetype(FONT_REG, 40)
-    f_title = ImageFont.truetype(FONT_BOLD, 150)
+    f_title = fit_font("服务器与后端远程技术", FONT_BOLD, 150, W - 220, min_size=72)
     f_sub = ImageFont.truetype(FONT_REG, 54)
     f_vol = ImageFont.truetype(FONT_BOLD, 44)
     f_small = ImageFont.truetype(FONT_REG, 34)
@@ -47,8 +57,8 @@ def draw(argv):
     soft = (201, 219, 232)
     accent = (150, 200, 230)
 
-    d.text((110, 165), "THE REMOTE GATEWAY", font=f_small, fill=accent)
-    d.text((110, 300), "远程之门", font=f_title, fill=ink)
+    d.text((110, 165), "SERVER & BACKEND REMOTE TECH", font=f_small, fill=accent)
+    d.text((110, 300), "服务器与后端远程技术", font=f_title, fill=ink)
 
     d.line([(112, 540), (112 + 210, 540)], fill=accent, width=3)
     d.text((110, 590), volume, font=f_vol, fill=accent)

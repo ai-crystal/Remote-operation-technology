@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal
-title Remote Gateway - Build
+title Server and Backend Remote Tech - Build
 cd /d "%~dp0"
 set "PYTHONIOENCODING=utf-8"
 set "PYTHONUTF8=1"
